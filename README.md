@@ -18,7 +18,7 @@ The app isn't notarized, so the first time you open it macOS will refuse: go to 
 | `Packages/DemoSeeder` | Dev only, not in the app. `seed-demo` fills a database with a year of made-up Statements, for screenshots. |
 | `Packages/FixtureRecorder` | Dev only, not in the app. `record-fixture` turns a Statement PDF into anonymised positioned-word JSON for the Reader's tests. |
 | `App/` | The macOS 14+ SwiftUI app. Screens only call the Core. New files in `App/LoonieTracker/` are picked up automatically (synchronized folder), so the Xcode project rarely needs editing. |
-| `scripts/` | `test.sh` runs every package's tests; `run.sh` builds and opens the app; `package-release.sh` builds the universal `.dmg` and `.zip`; `make-sample-statement.swift` regenerates the smoke-test PDF; `make-app-icon.swift` redraws the app icon. |
+| `scripts/` | `test.sh` runs every package's tests; `run.sh` builds and opens the app; `package-release.sh` builds the universal `.dmg`; `make-sample-statement.swift` regenerates the smoke-test PDF; `make-app-icon.swift` redraws the app icon. |
 | `site/` | The GitHub Pages website, published by `.github/workflows/pages.yml` when it changes on `main`. |
 
 The database lives in `~/Library/Application Support/LoonieTracker/LoonieTracker.sqlite`. Money is stored as integer CAD cents. The app makes no network calls.
@@ -62,10 +62,10 @@ Word positions are kept. Every word of each `--redact` phrase (names, address li
 ## Releasing
 
 ```sh
-scripts/package-release.sh            # build/dist/LoonieTracker-<version>.dmg and .zip
+scripts/package-release.sh            # build/dist/LoonieTracker-<version>.dmg and LoonieTracker.dmg
 ```
 
-Bump `MARKETING_VERSION` in the Xcode project first. Attach the files to a GitHub Release, plus a copy of the `.dmg` named `LoonieTracker.dmg` (the website's Download button links to `releases/latest/download/LoonieTracker.dmg`).
+Bump `MARKETING_VERSION` in the Xcode project first. Attach both `.dmg` files to a GitHub Release (the website's Download button links to `releases/latest/download/LoonieTracker.dmg`).
 
 ## Website screenshots
 

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds a universal (Apple silicon + Intel) Release of LoonieTracker and
-# packages it as a .dmg and a .zip in build/dist/, ready to attach to a GitHub
+# packages it as a .dmg (holding just the app) in build/dist/, ready to attach to a GitHub
 # Release. The app is ad-hoc signed, not notarized.
 #
 # Usage: scripts/package-release.sh
@@ -18,13 +18,11 @@ rm -rf "$DIST" && mkdir -p "$DIST/dmg"
 
 codesign --force --deep --sign - "$APP"
 
-ditto -c -k --keepParent "$APP" "$DIST/LoonieTracker-$VERSION.zip"
-
 cp -R "$APP" "$DIST/dmg/"
-ln -s /Applications "$DIST/dmg/Applications"
 hdiutil create -volname "LoonieTracker $VERSION" -srcfolder "$DIST/dmg" -ov -format UDZO \
     "$DIST/LoonieTracker-$VERSION.dmg" >/dev/null
 rm -rf "$DIST/dmg"
+cp "$DIST/LoonieTracker-$VERSION.dmg" "$DIST/LoonieTracker.dmg"
 
-(cd "$DIST" && shasum -a 256 LoonieTracker-* > SHA256SUMS.txt)
+(cd "$DIST" && shasum -a 256 LoonieTracker*.dmg > SHA256SUMS.txt)
 ls -lh "$DIST"
