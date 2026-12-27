@@ -14,6 +14,9 @@ struct LoonieTrackerApp: App {
         // The sidebar runs up to the window's top edge, so the title bar is hidden.
         .windowStyle(.hiddenTitleBar)
         .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button("About LoonieTracker") { AboutPanel.show() }
+            }
             CommandGroup(replacing: .importExport) {
                 Button("Import Statements…") { model.isChoosingPDFs = true }
                     .keyboardShortcut("i", modifiers: .command)
