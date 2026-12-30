@@ -6,7 +6,7 @@ A local, offline Mac app that reads Scotiabank PDF Statements and shows where yo
 
 Get the latest **LoonieTracker.dmg** from [Releases](https://github.com/ronbuchanan77/LoonieTracker/releases/latest), or see the [website](https://ronbuchanan77.github.io/LoonieTracker/). It needs macOS 14 or later and runs on Apple silicon and Intel.
 
-The app isn't notarized, so the first time you open it macOS will refuse: go to System Settings › Privacy & Security and click **Open Anyway**.
+Open the DMG and drag LoonieTracker onto Applications. The app is notarized by Apple.
 
 ## Layout
 

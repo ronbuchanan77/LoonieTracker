@@ -23,7 +23,6 @@ For the `release-mac-app` skill:
 - Publish: `scripts/release.sh publish X.Y.Z <notes file>`. It sets the version, signs, notarises, tags and publishes. Don't tag or create the release by hand.
 - Test DMG: `scripts/release.sh build` writes a signed, notarised `build/dist/LoonieTracker.dmg` and publishes nothing.
 - The version is typed into `site/index.html`. Update it there before publishing.
-- 1.0.0 isn't notarised. In the same commit as the next version, remove the "isn't notarized" and Open Anyway text from `site/index.html` and `README.md`, then delete this line.
 
 ## Rules
 - Screens call `LoonieCore` only. Features go in `LoonieTracker+<Feature>.swift`, with a test.
