@@ -20,9 +20,10 @@ The database in `~/Library/Application Support/LoonieTracker` holds the owner's 
 ## Release facts
 For the `release-mac-app` skill:
 - Version: `MARKETING_VERSION` in `App/LoonieTracker.xcodeproj/project.pbxproj`, in both configurations.
-- DMG: `scripts/package-release.sh` writes `LoonieTracker.dmg` and `LoonieTracker-<version>.dmg` to `build/dist/`.
-- Publish: create the GitHub Release by hand with both DMGs.
-- The version is typed into `site/index.html`. Update it there too.
+- Publish: `scripts/release.sh publish X.Y.Z <notes file>`. It sets the version, signs, notarises, tags and publishes. Don't tag or create the release by hand.
+- Test DMG: `scripts/release.sh build` writes a signed, notarised `build/dist/LoonieTracker.dmg` and publishes nothing.
+- The version is typed into `site/index.html`. Update it there before publishing.
+- 1.0.0 isn't notarised. In the same commit as the next version, remove the "isn't notarized" and Open Anyway text from `site/index.html` and `README.md`, then delete this line.
 
 ## Rules
 - Screens call `LoonieCore` only. Features go in `LoonieTracker+<Feature>.swift`, with a test.
